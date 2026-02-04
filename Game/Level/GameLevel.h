@@ -7,7 +7,7 @@ using namespace Wanted;
 class GameLevel : public Level
 {
 	// RTTI µî·Ï
-	RTTI_DECLARATIONS(GameLevel, Level);
+	RTTI_DECLARATIONS(GameLevel, Level)
 
 public:
 	GameLevel();

@@ -7,7 +7,7 @@ using namespace Wanted;
 class PlayerBullet : public Actor
 {
 	// RTTI ¼±¾ð
-	RTTI_DECLARATIONS(PlayerBullet, Actor);
+	RTTI_DECLARATIONS(PlayerBullet, Actor)
 
 public:
 	PlayerBullet(const Vector2& position);
