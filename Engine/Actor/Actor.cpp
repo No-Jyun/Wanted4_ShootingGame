@@ -61,6 +61,38 @@ namespace Wanted
 		Engine::Get().QuitEngine();
 	}
 
+	bool Actor::TestIntersect(const Actor* const other)
+	{
+		// AABB (Axis Aligned Bounding Box)
+		// 물체의 특정 한 지점을 기준으로 끝단을 구함
+		// 예 : 사각형의 좌상단, 우하단 / 우상단, 좌하단
+		// x 좌표만 고려하면 됨. y는 크기가 1이기 때문
+
+		// 자기자신의 x좌표 정보
+		int xMin = position.x;
+		int xMax = position.x + width - 1;
+		
+		// 충돌을 비교할 다른 액터의 x좌표 정보
+		int otherXMin = other->position.x;
+		int otherXMax = other->position.x + other->width - 1;
+
+		// 안겹치는 조건 확인
+		// 다른 액터의 왼쪽 좌표가 내 오른쪽 좌표보다 더 오른쪽에 있는 경우
+		if (otherXMin > xMax)
+		{
+			return false;
+		}
+
+		// 다른 액터의 오른쪽 좌표가 내 왼쪽 좌표보다 더 왼쪽에 있는 경우
+		if (otherXMax < xMin)
+		{
+			return false;
+		}
+
+		// y는 크기가 1 이기 때문에 좌표가 같은지 여부만 확인
+		return position.y == other->position.y;
+	}
+
 	void Actor::SetPosition(const Vector2& newPosition)
 	{
 		// 렌더러에 빈칸 그리기 요청
