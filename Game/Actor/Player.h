@@ -13,8 +13,6 @@ public:
 	Player();
 	~Player();
 
-
-
 private:
 	// 다형성으로 실행이 될때 vtable을 살펴보고
 	// 해당 객체가 부모인지 자식인지 파악한 후에
@@ -27,6 +25,12 @@ private:
 
 	// 왼쪽으로 이동하는 함수
 	void MoveLeft();
+	
+	// 탄약 발사 함수
+	void Fire();
+
+
+private:
 
 };
 
